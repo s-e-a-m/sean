@@ -1,0 +1,171 @@
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+% test/catalogo-branchi.tex — catalogo SEAN in stile Appendice 6 (Branchi 1976)
+%
+% Compilazione (dalla root di `sean`):
+%   TEXINPUTS=".:./fonts/wb//:./fonts/gs//:" xelatex -output-directory=test test/catalogo-branchi.tex
+%
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Mapping=tex-text}
+\setmainfont{Datalegreya}
+
+\usepackage{tabularx}
+\usepackage{environ}           % \NewEnviron: legge il corpo prima di tabularx
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{circuitikz}
+\usepackage{tikz}
+\usetikzlibrary{sean}
+
+\input{fonts/wb/font-wb.tex}
+\input{fonts/gs/font-gs.tex}
+
+% ---- glifo ridotto al 50%, centrato verticalmente rispetto al testo ----
+\newcommand{\catglyph}[2]{%
+  \tikz[scale=0.5, transform shape,
+        baseline={([yshift=-0.5ex]current bounding box.center)}]
+        {\pic[sean font=#1] {sean symbol=#2};}%
+}
+
+% ---- voce di catalogo: glifo | id | descrizione | ancore ----
+\newcommand{\cat}[4]{%
+  \catglyph{#1}{#2} &
+  \texttt{\footnotesize #2} &
+  {\footnotesize #3} &
+  {\footnotesize\textsf{\if\relax\detokenize{#4}\relax\else\{#4\}\fi}} \\[0.35em]
+}
+
+% ---- sezione-tabella: il corpo viene raccolto da environ e poi
+%      espanso dentro tabularx (dove \end{tabularx} è letterale) ----
+\NewEnviron{catsection}[1]{%
+  \needspace{6\baselineskip}%
+  \par\vspace{0.7em}%
+  \noindent{\large\bfseries #1}\par\nobreak\vspace{0.25em}%
+  \renewcommand{\arraystretch}{1.2}%
+  \begin{tabularx}{\linewidth}{@{} c p{2.1cm} X p{2.6cm}@{}}
+    \BODY
+  \end{tabularx}\par\vspace{0.2em}%
+}
+
+\begin{document}
+
+\begin{center}
+{\Huge SEAN — Catalogo dei simboli}\\[0.3em]
+{\large Sustained ElectroAcoustic Notation}
+\end{center}
+
+\section*{I.\ \ Simboli WB}
+\noindent\textit{Walter Branchi, Tecnologie della musica elettronica, Appendice 6 (1976). 37 simboli canonici.}
+
+\begin{catsection}{Sorgenti / segni base}
+\cat{wb}{ac}{corrente alternata}{}
+\cat{wb}{dc}{corrente continua}{}
+\cat{wb}{connopen}{connessione aperta}{p}
+\cat{wb}{connclosed}{connessione chiusa}{p}
+\end{catsection}
+
+\begin{catsection}{Strumenti di misura}
+\cat{wb}{freqcount}{contatore di frequenza}{in}
+\cat{wb}{scope}{oscilloscopio}{in}
+\cat{wb}{voltmeter}{voltometro}{in}
+\end{catsection}
+
+\begin{catsection}{Generatori}
+\cat{wb}{gensin}{generatore di onde sinusoidali}{out}
+\cat{wb}{gensq}{generatore di onde quadre}{out}
+\cat{wb}{gentri}{generatore di onde triangolari}{out}
+\cat{wb}{gensaw}{generatore di onde a dente di sega}{out}
+\cat{wb}{genwn}{generatore di rumore bianco}{out}
+\cat{wb}{genpulse}{generatore d'impulsi}{out}
+\cat{wb}{genfunc}{generatore di funzioni (VCG/VCO)}{out}
+\end{catsection}
+
+\begin{catsection}{Filtri}
+\cat{wb}{filter}{filtro generico}{in,out}
+\cat{wb}{lpf}{filtro passa-basso}{in,out}
+\cat{wb}{hpf}{filtro passa-alto}{in,out}
+\cat{wb}{bpf}{filtro passa banda}{in,out}
+\cat{wb}{bsf}{filtro soppressore di banda}{in,out}
+\end{catsection}
+
+\begin{catsection}{Modulatori}
+\cat{wb}{am}{modulatore d'ampiezza (AM)}{in,out,mod}
+\cat{wb}{rm}{modulatore ad anello (RM)}{in,out,mod}
+\cat{wb}{es}{formatore d'inviluppo (ES)}{in,out,mod}
+\cat{wb}{pm}{modulatore d'impulsi (PM)}{in,out,mod}
+\cat{wb}{fm}{modulatore di frequenza (FM)}{in,out,mod}
+\end{catsection}
+
+\begin{catsection}{Registrazione / lettura}
+\cat{wb}{tapeplay}{magnetofono in riproduzione}{out}
+\cat{wb}{taperec}{magnetofono in registrazione}{in}
+\cat{wb}{headplay}{testina di riproduzione}{out}
+\cat{wb}{headrec}{testina di registrazione}{in}
+\cat{wb}{headerase}{testina di cancellazione}{in}
+\end{catsection}
+
+\begin{catsection}{Trasduttori / utenza}
+\cat{wb}{gmic}{microfono generico}{out}
+\cat{wb}{cmic}{microfono a condensatore}{out}
+\cat{wb}{kmic}{microfono a contatto}{out}
+\cat{wb}{girad}{giradischi}{out}
+\cat{wb}{indliv}{indicatore di livello (VU)}{in,out}
+\cat{wb}{ampgen}{amplificatore generico}{in,out}
+\cat{wb}{rlev}{regolatore di livello}{in,out}
+\cat{wb}{lspk}{altoparlante}{in}
+\end{catsection}
+
+\clearpage
+
+\section*{II.\ \ Simboli aggiuntivi GS}
+\noindent\textit{Giuseppe Silvi (2025). 15 simboli non nel canone WB; il font gs ha parent=wb.}
+
+\begin{catsection}{Preamplificazione / dinamica}
+\cat{gs}{preamp}{preamplificatore}{in,out}
+\cat{gs}{invert}{inversione di polarità}{in,out}
+\cat{gs}{lsf}{low-shelf filter}{in,out}
+\cat{gs}{comp}{compressore}{in,out}
+\cat{gs}{switch}{insert commutabile}{in,out}
+\end{catsection}
+
+\begin{catsection}{Diffusori}
+\cat{gs}{stone}{diffusore S.T.One}{in}
+\cat{gs}{lfe}{diffusore LFE / subwoofer}{in}
+\end{catsection}
+
+\begin{catsection}{Trasduttori multicanale}
+\cat{gs}{soundfield}{Soundfield ST450 (4 capsule)}{o1,o2,o3,o4}
+\cat{gs}{st450}{pre dedicato ST450 (4 in / 4 out)}{i1,i2,i3,i4,o1,o2,o3,o4}
+\cat{gs}{pzpickup}{pickup piezo bilanciato}{out}
+\end{catsection}
+
+\begin{catsection}{Catena aria compressa (pneumatica)}
+\cat{gs}{scuba}{bombola d'aria compressa}{out}
+\cat{gs}{firststage}{riduttore di primo stadio}{in,man,o1,o2,o3,o4}
+\cat{gs}{manometer}{manometro}{in}
+\cat{gs}{tap}{rubinetto di regolazione}{in,out}
+\cat{gs}{needle}{ago gonfiatore}{in,out}
+\end{catsection}
+
+\needspace{5\baselineskip}
+\section*{III.\ \ Simboli senza corrispondenza WB}
+\noindent\textit{Simboli presenti nel vocabolario SEAN (dopo il caricamento di vocabulary-core e delle estensioni GS) ma senza un glifo dedicato nel font wb.}
+
+\makeatletter
+\begin{multicols}{3}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\foreach \id in \sean@allsymbols {%
+  \ifcsname sean@glyph@wb@\id\endcsname\else
+    \item \texttt{\small\id}
+  \fi
+}
+\end{itemize}
+\end{multicols}
+\makeatother
+
+\noindent\textit{Controprova: i 37 glifi WB hanno tutti una dichiarazione corrispondente in lib/vocabulary-core.tex (37 = 37), quindi non ci sono glifi WB orfani.}
+
+\end{document}
