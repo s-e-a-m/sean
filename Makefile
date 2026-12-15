@@ -23,6 +23,9 @@ ref: render ; @for f in $(RENDER_SRCS); do d=$$(dirname $$f); b=$$(basename $$f 
 	case "$$d" in fonts/*/test) r="$${d%/test}/ref" ;; *) r="test/ref" ;; esac; \
 	mkdir -p $$r; cp $$d/$$b-1.png $$r/$$b.png 2>/dev/null && echo "  ref $$b" || true; done; echo "ref updated"
 
+# Catalogo dei simboli: compila e apre il PDF
+catalog: ; @TEXINPUTS=$(TEXINPUTS_) $(TEX) -output-directory=test test/catalogo-branchi.tex
+
 regress: render ; @ok=1; for f in $(RENDER_SRCS); do d=$$(dirname $$f); b=$$(basename $$f .tex); \
 	case "$$d" in fonts/*/test) r="$${d%/test}/ref" ;; *) r="test/ref" ;; esac; \
 	if [ -f $$r/$$b.png ]; then \

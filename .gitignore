@@ -10,3 +10,4 @@ build/
 *.png
 !test/ref/*.png
 !fonts/*/ref/*.png
+/tmp
